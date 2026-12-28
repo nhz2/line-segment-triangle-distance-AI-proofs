@@ -3,10 +3,10 @@
 A comparison of SimplexCellLists.jl's simplex distance functions with CGAL and Geometric
 Tools, for speed and accuracy, in Float64.
 
-SimplexCellLists.jl is pinned by the root workspace to commit
-[`e7f0a8d`](https://github.com/medyan-dev/SimplexCellLists.jl/commit/e7f0a8ddb2e384638915430f6eab03f8189d9417),
-the version the FMA-order theorem in
-[`../distance-accuracy`](../distance-accuracy) analyzes. Paths like
+The root workspace pins SimplexCellLists.jl 0.3.5 at release commit
+[`3a49ac7`](https://github.com/medyan-dev/SimplexCellLists.jl/commit/3a49ac76c4daa890236f99fcee105702a395a66b).
+Its distance kernel is identical to the one analyzed by the
+[FMA-order theorem](../distance-accuracy/README.md#fma-order-revision). Paths like
 `src/distances.jl` below are in SimplexCellLists.jl.
 
 ## Results

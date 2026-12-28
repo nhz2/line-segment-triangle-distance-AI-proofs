@@ -1,8 +1,10 @@
 import DistanceAccuracy.IEEEAlgorithm
 import DistanceAccuracy.InvMultiplyArithmetic
 
-/-! IEEE-word transcription of SimplexCellLists.jl e7f0a8ddb2e384638915430f6eab03f8189d9417.
-src/distances.jl SHA256:
+/-! IEEE-word transcription of the distance kernel in SimplexCellLists.jl 0.3.5
+(`3a49ac76c4daa890236f99fcee105702a395a66b`). Both `src/distances.jl` and `src/util.jl`
+are identical to the original FMA-order revision `e7f0a8ddb2e384638915430f6eab03f8189d9417`.
+SHA256 of `src/distances.jl`
 cdd29e8492a81ba0946bf0a121aa4fc258df933d242e9f61826c0aabc9823bb8.
 The parameter solves are unchanged from 287e746; reconstruction adds -s*P first.
 The historical models and theorems remain separate. -/

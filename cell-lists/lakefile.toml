@@ -1,0 +1,12 @@
+name = "cellLists"
+version = "0.1.0"
+defaultTargets = ["CellLists"]
+# Share the Mathlib and FP checkouts of the project this one builds on.
+packagesDir = "../distance-accuracy/.lake/packages"
+
+[[require]]
+name = "distanceAccuracy"
+path = "../distance-accuracy"
+
+[[lean_lib]]
+name = "CellLists"

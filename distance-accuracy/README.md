@@ -2,7 +2,10 @@
 
 This directory contains a natural-language proof and a complete Lean proof of
 claim 4 for the executable IEEE-word transcription of `dist_sqr_r_s_t` in
-SimplexCellLists.jl:
+**SimplexCellLists.jl 0.3.5**, release commit
+[`3a49ac76c4daa890236f99fcee105702a395a66b`](https://github.com/medyan-dev/SimplexCellLists.jl/commit/3a49ac76c4daa890236f99fcee105702a395a66b).
+The [source contract](https://github.com/medyan-dev/SimplexCellLists.jl/blob/3a49ac76c4daa890236f99fcee105702a395a66b/src/distances.jl#L41-L57)
+gives the bound
 
 ```
 |sqrt(q) - d| ≤ 64 * eps(T) * L + floatmin(T)^(1/4).
@@ -22,8 +25,9 @@ also disproves constant 9, including its underflow allowance.
 
 ## FMA-order revision
 
-**The same constant 64 is proved for SimplexCellLists.jl commit
-[`e7f0a8ddb2e384638915430f6eab03f8189d9417`](https://github.com/medyan-dev/SimplexCellLists.jl/commit/e7f0a8ddb2e384638915430f6eab03f8189d9417)**
+The files `src/distances.jl` and `src/util.jl` in 0.3.5 are byte-for-byte
+identical to those in the FMA-order revision
+[`e7f0a8d`](https://github.com/medyan-dev/SimplexCellLists.jl/commit/e7f0a8ddb2e384638915430f6eab03f8189d9417)
 (#33). The theorem covers every admissible distance, including zero and
 positive distances, all nine ordered point/segment/triangle pairings,
 degenerate inputs, and the full original coordinate range in binary32 and
@@ -48,7 +52,7 @@ r = fma3(-s, P, fma3(t, Q, Q0mP0))
 r = fma3(t, Q, fma3(-s, P, Q0mP0))
 ```
 
-The SHA256 of `src/distances.jl` at the new commit is
+The SHA256 of `src/distances.jl` at both commits is
 `cdd29e8492a81ba0946bf0a121aa4fc258df933d242e9f61826c0aabc9823bb8`.
 The diff confirms that the parameter solves, other distance kernels, and
 `src/util.jl` are unchanged. The model preserves all candidate comparisons,
@@ -91,12 +95,13 @@ outputs independently of the old outputs.
 
 ### Checking this revision
 
-The root Julia workspace pins SimplexCellLists.jl to `e7f0a8d`. From this
-directory:
+The root Julia workspace pins SimplexCellLists.jl to `3a49ac7`. Run these
+checks from this directory.
 
 ```sh
 lake build
 lake env lean FmaSwapAudit.lean
+julia --project=. --startup-file=no -e 'using Pkg; Pkg.instantiate()'
 julia --project=. --startup-file=no generate_model_fixtures.jl --fma-swap
 lake env lean FmaSwapFixtures.lean
 julia --project=. --startup-file=no check_segment_kernel.jl 10000
@@ -111,17 +116,17 @@ distance, separation vectors, and weights in both formats, including general
 kernel-checked theorem.
 
 The generator checks the SHA256 of `src/distances.jl` before writing
-fixtures, so loading the wrong package version fails explicitly. At
-`e7f0a8d`, `check_segment_kernel.jl 10000` passed 20,000 segment cases
-against exact-rational reference distances and 4,000 higher-kernel cases
-with exact supporting-plane certificates. The largest sampled error was
-3.04% of the full constant-64 bound.
+fixtures. Regenerating all 62 at `3a49ac7` reproduced the `e7f0a8d` fixtures
+byte for byte. At `3a49ac7`, `check_segment_kernel.jl 10000` passed 20,000
+segment cases against exact-rational reference distances and 4,000 higher-kernel
+cases with exact supporting-plane certificates. The largest sampled error was
+3.03% of the full constant-64 bound.
 
 ## Reciprocal-and-multiply revision
 
 **The same constant 64 is proved for SimplexCellLists.jl commit
 [`287e746`](https://github.com/medyan-dev/SimplexCellLists.jl/commit/287e746639b4e6aa63dba105cdd023fdd6dfe086)
-(#30), the commit the root workspace pins**, in binary32 and binary64, for
+(#30)**, in binary32 and binary64, for
 all nine ordered point/segment/triangle pairings, including degeneracies and
 the same admissible coordinate range. Its segment kernel clamps and
 reprojects: the first segment parameter uses direct division, and the second
@@ -220,7 +225,7 @@ supplies the independently checked lower and small-coordinate bounds.
 
 ### Revision checks
 
-The root workspace now pins `e7f0a8d`, so regenerate these fixtures in a
+The root workspace pins `3a49ac7`, so regenerate these fixtures in a
 separate environment with `287e746`. The generator refuses any other
 `src/distances.jl`. From this directory:
 
@@ -388,7 +393,7 @@ squared distance, separation vector, and weights, in both formats and argument
 orders. These fixtures catch transcription regressions; the universal accuracy
 result comes from the Lean proof. They were generated with
 SimplexCellLists.jl 0.3.0, which `IEEEAlgorithm.lean` transcribes. The root
-workspace now pins `e7f0a8d`. Its segment kernel, new since `287e746`, gives
+workspace pins `3a49ac7`. Its segment kernel gives
 a different `t` weight in the `parallel-segments` fixture, so regenerate them
 in an environment with 0.3.0 rather than with `--project=distance-accuracy`.
 
@@ -407,9 +412,9 @@ These check rational constant estimates, reconstruction inequalities, and the
 counterexample. They supplement the formal proof.
 
 The Julia scripts use the `distance-accuracy` project, a member of the root
-workspace. The root `Manifest.toml` pins SimplexCellLists.jl to commit
-`e7f0a8d`. All three checks also pass there and at `287e746`; the
-counterexample uses the segment/triangle crossing path, which did not change.
+workspace. All three checks pass with the release pin `3a49ac7` and with
+`e7f0a8d` and `287e746`. The counterexample uses the segment/triangle
+crossing path, which did not change.
 
 ## Independent review
 

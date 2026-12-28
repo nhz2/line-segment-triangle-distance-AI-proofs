@@ -9,7 +9,7 @@ const fixture_namespace = fma_swap ? "FmaSwapFixtures" : inv_multiply ? "InvMult
 if inv_multiply
     source = joinpath(dirname(pathof(SimplexCellLists)), "distances.jl")
     expected, commit = fma_swap ?
-        ("cdd29e8492a81ba0946bf0a121aa4fc258df933d242e9f61826c0aabc9823bb8", "e7f0a8d") :
+        ("cdd29e8492a81ba0946bf0a121aa4fc258df933d242e9f61826c0aabc9823bb8", "3a49ac7 (0.3.5, unchanged since e7f0a8d)") :
         ("06acfcfef240ea8b03db01a1072141cf0d568c449806ec982471a08a9254fd2c", "287e746")
     @assert bytes2hex(sha256(read(source))) == expected "$(fma_swap ? "--fma-swap" : "--inv-multiply") requires src/distances.jl from $commit"
 end
